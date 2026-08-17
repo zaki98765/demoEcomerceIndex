@@ -7,7 +7,7 @@ function Cart() {
 
   // GET cart products
   const fetchCart = () => {
-    fetch("https://demoecommerce1-server.onrender.com/cart")
+    fetch("https://demo-ecomerce-index-three.vercel.app")
       .then((res) => res.json())
       .then((data) => setCart(data))
       .catch((error) => console.log(error));
@@ -24,7 +24,7 @@ function Cart() {
       quantity: product.quantity + 1,
     };
 
-    await fetch(`http://localhost:3000/cart/${product.id}`, {
+    await fetch(`https://demo-ecomerce-index-three.vercel.app/cart/${product.id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -45,7 +45,7 @@ function Cart() {
       return;
     }
 
-    await fetch(`http://localhost:3000/cart/${product.id}`, {
+    await fetch(`https://demo-ecomerce-index-three.vercel.app/cart/${product.id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -60,7 +60,7 @@ function Cart() {
 
   // Delete product
   const deleteProduct = async (id) => {
-    await fetch(`http://localhost:3000/cart/${id}`, {
+    await fetch(`https://demo-ecomerce-index-three.vercel.app/cart/${id}`, {
       method: "DELETE",
     });
 
