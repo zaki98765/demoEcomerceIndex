@@ -4,24 +4,29 @@ import Button from "react-bootstrap/Button";
 
 function Cart() {
   const [cart, setCart] = useState([]);
+const API_URL = "https://demoecommerce1-server.onrender.com";
 
-  const API_URL = "https://demoecommerce1-server.onrender.com";
+const fetchCart = async () => {
+  try {
+    const response = await fetch(`${API_URL}/cart`);
 
-  // GET cart products
-  const fetchCart = async () => {
-    try {
-      const response = await fetch(`${API_URL}/cart`);
+    console.log("Status:", response.status);
 
-      if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
-      }
+    const text = await response.text();
 
-      const data = await response.json();
-      setCart(data);
-    } catch (error) {
-      console.log("Fetch cart error:", error);
+    console.log("Server response:", text);
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
     }
-  };
+
+    const data = JSON.parse(text);
+
+    setCart(data);
+  } catch (error) {
+    console.log("Fetch cart error:", error);
+  }
+};
 
   useEffect(() => {
     fetchCart();
