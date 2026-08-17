@@ -10,19 +10,18 @@ const fetchCart = async () => {
   try {
     const response = await fetch(`${API_URL}/cart`);
 
-    console.log("Status:", response.status);
-
     const text = await response.text();
 
-    console.log("Server response:", text);
+    console.log("Status:", response.status);
+    console.log("Response:", text);
 
     if (!response.ok) {
-      throw new Error(`HTTP Error: ${response.status}`);
+      throw new Error(`Server error: ${response.status}`);
     }
 
     const data = JSON.parse(text);
-
     setCart(data);
+
   } catch (error) {
     console.log("Fetch cart error:", error);
   }
