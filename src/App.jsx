@@ -10,7 +10,7 @@ function App() {
 
   const addToCart = async (product) => {
     try {
-      const response = await fetch("http://localhost:3000/cart", {
+      const response = await fetch("https://demoecommerce1-server.onrender.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
