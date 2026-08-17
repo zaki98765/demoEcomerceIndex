@@ -7,7 +7,7 @@ function Cart() {
 
   // GET cart products
   const fetchCart = () => {
-    fetch("http://localhost:3000/cart")
+    fetch("https://demoecommerce1-server.onrender.com/cart")
       .then((res) => res.json())
       .then((data) => setCart(data))
       .catch((error) => console.log(error));
