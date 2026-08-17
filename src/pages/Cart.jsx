@@ -7,7 +7,7 @@ function Cart() {
 
   // GET cart products
   const fetchCart = () => {
-    fetch("https://demo-ecomerce-index-three.vercel.app")
+    fetch("https://demo-ecomerce-index-three.vercel.app/cart")
       .then((res) => res.json())
       .then((data) => setCart(data))
       .catch((error) => console.log(error));
