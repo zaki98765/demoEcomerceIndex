@@ -5,12 +5,22 @@ import Button from "react-bootstrap/Button";
 function Cart() {
   const [cart, setCart] = useState([]);
 
+  const API_URL = "https://demoecommerce1-server.onrender.com";
+
   // GET cart products
-  const fetchCart = () => {
-    fetch("https://demo-ecomerce-index-three.vercel.app/cart")
-      .then((res) => res.json())
-      .then((data) => setCart(data))
-      .catch((error) => console.log(error));
+  const fetchCart = async () => {
+    try {
+      const response = await fetch(`${API_URL}/cart`);
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setCart(data);
+    } catch (error) {
+      console.log("Fetch cart error:", error);
+    }
   };
 
   useEffect(() => {
@@ -19,52 +29,58 @@ function Cart() {
 
   // Increase quantity
   const increaseQuantity = async (product) => {
-    const updatedProduct = {
-      ...product,
-      quantity: product.quantity + 1,
-    };
+    try {
+      await fetch(`${API_URL}/cart/${product.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          quantity: product.quantity + 1,
+        }),
+      });
 
-    await fetch(`https://demo-ecomerce-index-three.vercel.app/cart/${product.id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        quantity: updatedProduct.quantity,
-      }),
-    });
-
-    fetchCart();
+      fetchCart();
+    } catch (error) {
+      console.log("Increase error:", error);
+    }
   };
 
   // Decrease quantity
   const decreaseQuantity = async (product) => {
-    // If quantity is 1, delete the product
     if (product.quantity === 1) {
       deleteProduct(product.id);
       return;
     }
 
-    await fetch(`https://demo-ecomerce-index-three.vercel.app/cart/${product.id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        quantity: product.quantity - 1,
-      }),
-    });
+    try {
+      await fetch(`${API_URL}/cart/${product.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          quantity: product.quantity - 1,
+        }),
+      });
 
-    fetchCart();
+      fetchCart();
+    } catch (error) {
+      console.log("Decrease error:", error);
+    }
   };
 
   // Delete product
   const deleteProduct = async (id) => {
-    await fetch(`https://demo-ecomerce-index-three.vercel.app/cart/${id}`, {
-      method: "DELETE",
-    });
+    try {
+      await fetch(`${API_URL}/cart/${id}`, {
+        method: "DELETE",
+      });
 
-    fetchCart();
+      fetchCart();
+    } catch (error) {
+      console.log("Delete error:", error);
+    }
   };
 
   // Grand total
@@ -101,9 +117,7 @@ function Cart() {
           </thead>
 
           <tbody>
-
             {cart.map((product, index) => (
-
               <tr key={product.id}>
 
                 <td>{index + 1}</td>
@@ -118,9 +132,7 @@ function Cart() {
                   />
                 </td>
 
-                <td>
-                  {product.title}
-                </td>
+                <td>{product.title}</td>
 
                 <td>
                   ${product.price}
@@ -169,13 +181,10 @@ function Cart() {
                 </td>
 
               </tr>
-
             ))}
-
           </tbody>
 
           <tfoot>
-
             <tr>
               <td colSpan="5" className="text-end">
                 <strong>Grand Total</strong>
@@ -187,7 +196,6 @@ function Cart() {
                 </strong>
               </td>
             </tr>
-
           </tfoot>
 
         </Table>
